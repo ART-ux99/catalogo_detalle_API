@@ -1,0 +1,320 @@
+/* =========================================================
+   CATÁLOGO Y DETALLE · Datos desde una API · Diseño Web Avanzado
+   ========================================================= */
+
+/* ---------- Variables ---------- */
+:root {
+    --color-fondo: #F3F6F5;
+    --color-superficie: #FFFFFF;
+    --color-texto: #12181B;
+    --color-suave: #5B6B67;
+    --color-acento: #16BFAE;
+    --color-acento-claro: #E3F6F3;
+    --color-borde: #DCE3E1;
+
+    --fuente-ui: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --fuente-codigo: "Courier New", monospace;
+
+    --espacio: 1.5rem;
+    --radio: 16px;
+}
+
+/* ---------- Reset básico ---------- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: var(--fuente-ui);
+    line-height: 1.5;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* ---------- Cabecera del catálogo ---------- */
+.cabecera {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 3rem var(--espacio) 2rem;
+    text-align: center;
+}
+
+.cabecera__kicker {
+    font-family: var(--fuente-codigo);
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-acento);
+}
+
+.cabecera h1 {
+    font-size: clamp(2.2rem, 7vw, 3.5rem);
+    line-height: 1.1;
+}
+
+.cabecera h1 span {
+    color: var(--color-acento);
+}
+
+.cabecera__texto {
+    color: var(--color-suave);
+}
+
+/* ---------- Barra de la página de detalle ---------- */
+.barra {
+    padding: var(--espacio);
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.volver {
+    display: inline-block;
+    padding: 0.5rem 1.1rem;
+    border-radius: 999px;
+    background-color: var(--color-texto);
+    color: var(--color-acento);
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s ease;
+}
+
+.volver:hover {
+    transform: scale(1.05);
+}
+
+/* ---------- Contenedor ---------- */
+main {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 var(--espacio) 3rem;
+}
+
+.estado {
+    margin-bottom: 1rem;
+    font-family: var(--fuente-codigo);
+    color: var(--color-acento);
+    text-align: center;
+}
+
+/* ---------- Icono de carga ---------- */
+.cargando {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 3rem 0;
+    font-family: var(--fuente-codigo);
+    color: var(--color-suave);
+}
+
+/* Un círculo con el borde de arriba de otro color que gira sin parar */
+.spinner {
+    width: 48px;
+    height: 48px;
+    border: 5px solid var(--color-borde);
+    border-top-color: var(--color-acento);
+    border-radius: 50%;
+    animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ---------- Filtro por categoría ---------- */
+.filtro {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.filtro label {
+    font-weight: 700;
+}
+
+select {
+    padding: 0.6rem 0.9rem;
+    border: 1px solid var(--color-borde);
+    border-radius: 10px;
+    background-color: var(--color-superficie);
+    font: inherit;
+}
+
+/* ---------- Catálogo: rejilla de tarjetas ---------- */
+.catalogo {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+/* Cada tarjeta es un enlace a detalle.html?id=... */
+.tarjeta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 0.75rem;
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.tarjeta:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-acento);
+}
+
+.tarjeta img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
+    border-radius: 10px;
+    background-color: var(--color-acento-claro);
+}
+
+.tarjeta h2 {
+    font-size: 1rem;
+    line-height: 1.3;
+}
+
+.tarjeta__precio {
+    margin-top: auto;
+    font-family: var(--fuente-codigo);
+    font-weight: 700;
+    color: var(--color-acento);
+}
+
+/* ---------- Detalle (plantilla) ---------- */
+.detalle {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espacio);
+    padding: var(--espacio);
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+}
+
+.detalle__foto {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
+    border-radius: 12px;
+    background-color: var(--color-acento-claro);
+}
+
+.detalle__info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.detalle__info h1 {
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    line-height: 1.1;
+}
+
+.detalle__categoria {
+    align-self: flex-start;
+    padding: 0.15rem 0.7rem;
+    border-radius: 999px;
+    background-color: var(--color-texto);
+    color: var(--color-acento);
+    font-family: var(--fuente-codigo);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+}
+
+.detalle__marca {
+    color: var(--color-suave);
+}
+
+.detalle__precio {
+    font-family: var(--fuente-codigo);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--color-acento);
+}
+
+.detalle__datos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+}
+
+.detalle__datos li {
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--color-borde);
+    border-radius: 999px;
+    font-size: 0.9rem;
+}
+
+/* ---------- Miniaturas del detalle ---------- */
+.miniaturas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.miniaturas img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    border: 2px solid var(--color-borde);
+    border-radius: 8px;
+    background-color: var(--color-acento-claro);
+    cursor: pointer;
+}
+
+.miniaturas img:hover {
+    border-color: var(--color-acento);
+}
+
+/* ---------- Pie ---------- */
+.pie {
+    padding: var(--espacio);
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--color-suave);
+}
+
+.pie a {
+    color: inherit;
+}
+
+/* ---------- Tablet ---------- */
+@media (min-width: 768px) {
+    .catalogo {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .detalle {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+    }
+}
+
+/* ---------- Escritorio ---------- */
+@media (min-width: 1024px) {
+    .catalogo {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}

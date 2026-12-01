@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo · Datos desde una API</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ============ CABECERA ============ -->
+    <header class="cabecera">
+        <p class="cabecera__kicker">Tema 6 · Catálogo y detalle</p>
+        <h1>Catálogo <span>de productos</span></h1>
+        <p class="cabecera__texto">Los productos llegan de la API <b>DummyJSON</b> (dummyjson.com).</p>
+    </header>
+
+    <main>
+
+        <!-- Filtro por categoría: cada opción pide otra URL a la API -->
+        <div class="filtro">
+            <label for="categoria">Categoría</label>
+            <select id="categoria">
+                <option value="">Todas</option>
+                <option value="smartphones">Smartphones</option>
+                <option value="laptops">Portátiles</option>
+                <option value="fragrances">Perfumes</option>
+                <option value="furniture">Muebles</option>
+                <option value="groceries">Alimentación</option>
+                <option value="sunglasses">Gafas de sol</option>
+            </select>
+        </div>
+
+        <!-- Icono de carga: se ve hasta que llegan los datos -->
+        <div id="cargando" class="cargando">
+            <span class="spinner"></span>
+            <p>Cargando productos...</p>
+        </div>
+
+        <!-- Mensaje de error (vacío si todo va bien) -->
+        <p id="estado" class="estado"></p>
+
+        <!-- Aquí se pintan las tarjetas con JavaScript -->
+        <section id="catalogo" class="catalogo"></section>
+
+    </main>
+
+    <footer class="pie">
+        <p>Datos: <a href="https://dummyjson.com/" target="_blank" rel="noopener">DummyJSON</a> · Ejercicio de clase · Diseño Web Avanzado</p>
+    </footer>
+
+    <!-- jQuery desde el CDN y, al final, el script de esta página -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/catalogo.js"></script>
+
+</body>
+</html>

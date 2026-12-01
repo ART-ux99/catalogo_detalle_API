@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del producto · Datos desde una API</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <header class="barra">
+        <a href="index.html" class="volver">&larr; Volver al catálogo</a>
+    </header>
+
+    <main>
+
+        <!-- Icono de carga: se ve hasta que llegan los datos -->
+        <div id="cargando" class="cargando">
+            <span class="spinner"></span>
+            <p>Cargando producto...</p>
+        </div>
+
+        <!-- Mensaje de error (vacío si todo va bien) -->
+        <p id="estado" class="estado"></p>
+
+        <!-- ============ PLANTILLA (TEMPLATE) ============
+             Esta página es siempre la misma. Los textos de ejemplo
+             se sustituyen con los datos del producto que llegan de la API. -->
+        <article class="detalle">
+
+            <div class="detalle__imagenes">
+                <img id="imagen" class="detalle__foto" src="img/sin-imagen.svg" alt="Imagen del producto">
+                <!-- Miniaturas de todas las imágenes del producto -->
+                <div id="miniaturas" class="miniaturas"></div>
+            </div>
+
+            <div class="detalle__info">
+                <p id="categoria" class="detalle__categoria">Categoría</p>
+                <h1 id="titulo">Nombre del producto</h1>
+                <p id="marca" class="detalle__marca">Marca</p>
+                <p id="precio" class="detalle__precio">0 $</p>
+                <p id="descripcion" class="detalle__descripcion">Descripción del producto.</p>
+                <ul class="detalle__datos">
+                    <li id="valoracion">Valoración: 0 / 5</li>
+                    <li id="stock">Stock: 0 unidades</li>
+                </ul>
+            </div>
+
+        </article>
+
+    </main>
+
+    <footer class="pie">
+        <p>Datos: <a href="https://dummyjson.com/" target="_blank" rel="noopener">DummyJSON</a> · Ejercicio de clase · Diseño Web Avanzado</p>
+    </footer>
+
+    <!-- jQuery desde el CDN y, al final, el script de esta página -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/detalle.js"></script>
+
+</body>
+</html>
